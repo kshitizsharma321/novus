@@ -1,14 +1,27 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
-import { AppFrame } from '@/components/app-frame'
 
 export const metadata: Metadata = {
   title: 'Home | EmpowerOne',
   description: 'Pick up where you left off, check your weekly learning progress, and see what is next at EmpowerOne.',
   generator: 'v0.app',
   icons: {
-    icon: '/icon.svg',
+    icon: [
+      {
+        url: '/icon-light-32x32.png',
+        media: '(prefers-color-scheme: light)',
+      },
+      {
+        url: '/icon-dark-32x32.png',
+        media: '(prefers-color-scheme: dark)',
+      },
+      {
+        url: '/icon.svg',
+        type: 'image/svg+xml',
+      },
+    ],
+    apple: '/apple-icon.png',
   },
 }
 
@@ -25,7 +38,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="antialiased">
-        <AppFrame>{children}</AppFrame>
+        {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
