@@ -6,5 +6,7 @@ import { AppShell, PageFooter } from '@/components/empower-dashboard'
 export function AppFrame({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   const isProgressPage = pathname === '/progress'
-  return <AppShell currentPage={isProgressPage ? 'progress' : 'home'}><div className={`page-content ${isProgressPage ? 'progress-page' : ''}`}>{children}<PageFooter /></div></AppShell>
+  const isCoursesPage = pathname === '/courses' || pathname.startsWith('/courses/')
+  const currentPage = isProgressPage ? 'progress' : isCoursesPage ? 'courses' : 'home'
+  return <AppShell currentPage={currentPage}><div className={`page-content ${isProgressPage ? 'progress-page' : ''}`}>{children}<PageFooter /></div></AppShell>
 }

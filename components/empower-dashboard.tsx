@@ -2,24 +2,15 @@
 
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
+import { courseData, type Course } from '@/lib/courses'
 import {
   ArrowLeft, ArrowRight, Bell, BookOpen, Check, ChevronRight, Clock3,
   Compass, HelpCircle, Home, Layers3, ListFilter, Menu, MoreHorizontal,
   Play, PlayCircle, Search, ShieldAlert, Target, TrendingUp, X,
 } from 'lucide-react'
 
-type PreviewState = 'usual' | 'goal-met' | 'assessment' | 'retake' | 'new'
-type Course = { title: string; department: string; status: 'In progress' | 'Not started' | 'Completed' | 'Assessment unlocked' | 'Retake needed' | 'Overdue'; progress?: number; detail: string; due?: string; color: string; icon: string }
+export type PreviewState = 'usual' | 'goal-met' | 'assessment' | 'retake' | 'new'
 
-const courseData: Course[] = [
-  { title: 'Lockout/Tagout Essentials', department: 'Safety', status: 'In progress', progress: 62, detail: 'Video 5 of 6 · Verifying zero energy', due: 'Due in 3 days', color: 'mint', icon: 'LO' },
-  { title: 'Machine Guarding Basics', department: 'Safety', status: 'Overdue', progress: 24, detail: 'Video 2 of 7 · Safe operating zones', due: 'Overdue · 20 Nov', color: 'orange', icon: 'MG' },
-  { title: 'Root Cause Analysis with 5 Whys', department: 'Quality', status: 'In progress', progress: 38, detail: 'Video 3 of 8 · Finding the real cause', due: 'Due 12 Dec', color: 'lavender', icon: '5W' },
-  { title: 'Reading SPC Charts', department: 'Quality', status: 'Assessment unlocked', progress: 100, detail: 'All videos complete · Assessment ready', color: 'sky', icon: 'SP' },
-  { title: 'Fire Safety and Evacuation', department: 'Safety', status: 'Retake needed', progress: 100, detail: 'Assessment 55% · Pass mark 70%', color: 'rose', icon: 'FS' },
-  { title: 'Leading a Shift Handover', department: 'Management', status: 'Not started', detail: '6 videos · 42 min total', due: 'Due 18 Dec', color: 'blue', icon: 'SH' },
-  { title: '5S on the Shop Floor', department: 'Best practices', status: 'Completed', progress: 100, detail: 'Assessment passed · 86%', color: 'sage', icon: '5S' },
-]
 const weekly = [
   { date: '14 Sep', minutes: 50 }, { date: '21 Sep', minutes: 45 }, { date: '28 Sep', minutes: 30 }, { date: '5 Oct', minutes: 55 },
   { date: '12 Oct', minutes: 60 }, { date: '19 Oct', minutes: 0 }, { date: '26 Oct', minutes: 35 }, { date: '2 Nov', minutes: 50 },
@@ -32,32 +23,30 @@ const sessions = [
   { day: 'THU', date: '10', month: 'DEC', fullDate: 'Thursday 10 December', iso: '2026-12-10T16:00', title: 'Ask an expert: Cutting changeover time with Suresh Iyer', meta: '4:00 PM · 60 min', srMeta: '4:00 PM, 60 minutes', expert: true },
 ]
 
-function BrandMark() { return <div className="brand-mark" aria-hidden="true"><i /><i /><i /></div> }
-
-export function AppShell({ children, currentPage }: { children: React.ReactNode; currentPage: 'home' | 'progress' }) {
+export function AppShell({ children, currentPage }: { children: React.ReactNode; currentPage: 'home' | 'courses' | 'progress' }) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const nav = [
     { label: 'Home', icon: Home, href: '/' },
-    { label: 'My courses', icon: BookOpen },
+    { label: 'My courses', icon: BookOpen, href: '/courses' },
     { label: 'Departments', icon: Layers3 },
     { label: 'Progress', icon: Target, href: '/progress' },
   ]
   return <div className="app-shell">
     {mobileOpen && <button className="mobile-scrim" onClick={() => setMobileOpen(false)} aria-label="Close navigation" />}
     <aside className={`sidebar ${mobileOpen ? 'sidebar-open' : ''}`}>
-      <div className="sidebar-brand" aria-label="EmpowerOne"><BrandMark /><span className="brand-name">EmpowerOne</span><button className="mobile-close" onClick={() => setMobileOpen(false)} aria-label="Close navigation"><X size={19} /></button></div>
+      <div className="sidebar-brand"><img className="brand-logo" src="/empowerone-logo.svg" alt="EmpowerOne" /><button className="mobile-close" onClick={() => setMobileOpen(false)} aria-label="Close navigation"><X size={19} /></button></div>
       <div className="sidebar-divider" />
       <div className="sidebar-label">LEARN</div>
       <nav className="side-nav" aria-label="Main navigation">{nav.map(({ label, icon: Icon, href }) => {
-        const active = label === 'Home' ? currentPage === 'home' : label === 'Progress' ? currentPage === 'progress' : false
-        const content = <><Icon size={19} strokeWidth={1.8} /><span>{label}</span>{label === 'My courses' && <span className="nav-count">7</span>}</>
+        const active = label === 'Home' ? currentPage === 'home' : label === 'My courses' ? currentPage === 'courses' : label === 'Progress' ? currentPage === 'progress' : false
+        const content = <><Icon size={19} strokeWidth={1.8} /><span>{label}</span>{label === 'My courses' && <span className="nav-count">{courseData.length}</span>}</>
         return href ? <Link key={label} href={href} className={`nav-link ${active ? 'selected' : ''}`} onClick={() => setMobileOpen(false)} aria-current={active ? 'page' : undefined} title={label}>{content}</Link> : <button key={label} className="nav-link" title={label}>{content}</button>
       })}</nav>
       <div className="sidebar-lower"><button className="nav-link"><HelpCircle size={19} strokeWidth={1.8} /><span>Help &amp; support</span></button><div className="profile-row"><div className="avatar">RS</div><div className="profile-copy"><strong>Riya Sharma</strong><span>Shift supervisor</span></div><MoreHorizontal size={18} className="profile-more" /></div></div>
     </aside>
     <main className="main-area">
-      <header className="topbar"><div className="topbar-left"><button className="mobile-menu icon-button" onClick={() => setMobileOpen(true)} aria-label="Open navigation"><Menu size={21} /></button><span className="breadcrumb">Learning space</span><ChevronRight size={14} className="breadcrumb-chevron" /><span className="breadcrumb-current">{currentPage === 'home' ? 'Home' : 'Progress'}</span></div><div className="topbar-actions"><button className="icon-button search-button" aria-label="Search courses" onClick={() => setSearchOpen(!searchOpen)}><Search size={19} /></button><button className="icon-button notification-button" aria-label="Notifications"><Bell size={19} /><i /></button></div></header>
+      <header className="topbar"><div className="topbar-left"><button className="mobile-menu icon-button" onClick={() => setMobileOpen(true)} aria-label="Open navigation"><Menu size={21} /></button><span className="breadcrumb">Learning space</span><ChevronRight size={14} className="breadcrumb-chevron" /><span className="breadcrumb-current">{currentPage === 'home' ? 'Home' : currentPage === 'courses' ? 'My courses' : 'Progress'}</span></div><div className="topbar-actions"><button className="icon-button search-button" aria-label="Search courses" onClick={() => setSearchOpen(!searchOpen)}><Search size={19} /></button><button className="icon-button notification-button" aria-label="Notifications"><Bell size={19} /><i /></button></div></header>
       {searchOpen && <div className="search-strip"><Search size={17} /><input autoFocus placeholder="Search courses and videos" aria-label="Search courses and videos" /><button onClick={() => setSearchOpen(false)} aria-label="Close search"><X size={17} /></button></div>}
       {children}
     </main>
@@ -65,13 +54,14 @@ export function AppShell({ children, currentPage }: { children: React.ReactNode;
 }
 
 function StatusPill({ status }: { status: Course['status'] }) {
-  const map: Record<Course['status'], string> = { 'In progress': 'status-progress', 'Not started': 'status-neutral', Completed: 'status-done', 'Assessment unlocked': 'status-ready', 'Retake needed': 'status-retake', Overdue: 'status-overdue' }
+  const map: Record<Course['status'], string> = { 'In progress': 'status-progress', 'Not started': 'status-neutral', Completed: 'status-done', 'Assessment ready': 'status-ready', 'Retake needed': 'status-retake' }
   return <span className={`status-pill ${map[status]}`}><span className="status-dot" />{status}</span>
 }
 function CourseArtwork({ course }: { course: Course }) { return <div className={`course-art art-${course.color}`} aria-hidden="true"><span className="art-dept">{course.department}</span><span className="art-symbol">{course.icon}</span><span className="art-lines"><i /><i /><i /></span><span className="art-orbit" /></div> }
 function CourseCard({ course }: { course: Course }) {
-  const action = course.status === 'Assessment unlocked' ? 'Start assessment' : course.status === 'Retake needed' ? 'Retake assessment' : course.status === 'Completed' ? 'Review course' : course.status === 'Not started' ? 'Start course' : 'Continue course'
-  return <article className="course-card" id={course.title === 'Machine Guarding Basics' ? 'machine-guarding' : undefined}><CourseArtwork course={course} /><div className="course-card-body"><div className="course-card-top"><span className="dept-label">{course.department}</span><button className="icon-button course-more" aria-label={`More options for ${course.title}`}><MoreHorizontal size={18} /></button></div><h3>{course.title}</h3><div className="course-detail">{course.detail}</div>{course.progress !== undefined && <div className="course-progress-track" aria-label={`${course.progress}% complete`}><span style={{ width: `${course.progress}%` }} /></div>}<div className="course-card-foot"><StatusPill status={course.status} />{course.due && <span className={`course-due ${course.status === 'Overdue' ? 'due-over' : ''}`}>{course.due}</span>}</div><button className="course-action" aria-label={`${action}: ${course.title}`}>{action}<ArrowRight size={15} /></button></div></article>
+  const action = course.status === 'Assessment ready' ? 'Start assessment' : course.status === 'Retake needed' ? 'Retake assessment' : course.status === 'Completed' ? 'Review' : course.status === 'Not started' ? 'Start course' : 'Continue'
+  const href = `/courses/${course.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
+  return <article className="course-card" id={course.title === 'Machine Guarding Basics' ? 'machine-guarding' : undefined}><CourseArtwork course={course} /><div className="course-card-body"><div className="course-card-top"><span className="dept-label">{course.department}</span><button className="icon-button course-more" aria-label={`More options for ${course.title}`}><MoreHorizontal size={18} /></button></div><h3>{course.title}</h3><div className="course-detail">{course.detail}</div>{course.progress !== undefined && <div className="course-progress-track" aria-label={`${course.progress}% complete`}><span style={{ width: `${course.progress}%` }} /></div>}<div className="course-card-foot"><StatusPill status={course.status} />{course.due && <span className="course-due">{course.due}</span>}</div><Link className="course-action" href={href} aria-label={`${action}: ${course.title}`}>{action}<ArrowRight size={15} /></Link></div></article>
 }
 function WeeklyCheckin({ state }: { state: PreviewState }) {
   const newLearner = state === 'new'
@@ -81,7 +71,7 @@ function WeeklyCheckin({ state }: { state: PreviewState }) {
   return <section className="panel weekly-panel"><div className="panel-heading"><div><span className="eyebrow">YOUR WEEK</span><h2>A steady pace, Riya.</h2></div><Link className="text-link" href="/progress">View progress <ArrowRight size={15} /></Link></div><div className="weekly-content"><div className="weekly-ring" style={{ '--progress': `${pct}%` } as React.CSSProperties} role="img" aria-label={`${minutes} of 45 minutes this week`}><div className="ring-center"><strong>{minutes}<small>min</small></strong><span>of 45 min</span></div></div><div className="weekly-stats">{!newLearner && <div className="week-stat"><div className="stat-icon next-icon"><PlayCircle size={19} /></div><div><Link href="/#machine-guarding" className="week-stat-link">Machine Guarding Basics · Video 2</Link><span>{goalMet ? 'Up next · 9 min video' : 'Fits in 13 min · 9 min video'}</span></div></div>}<div className="week-stat"><div className="stat-icon finish-icon"><Check size={17} /></div><div><strong>{newLearner ? '—' : '1 course · 1 assessment passed'}</strong><span>Completed so far</span></div></div></div></div><div className={`weekly-note ${goalMet ? 'note-met' : ''}`}><span className="note-mark">{goalMet ? <Check size={14} /> : <span />}</span>{newLearner ? 'Your first learning session will start your weekly progress.' : goalMet ? 'Weekly goal met. You made time to keep learning.' : 'Just 13 more minutes to reach your weekly goal.'}</div></section>
 }
 function DeadlinesPanel({ newLearner }: { newLearner: boolean }) {
-  return <section className="panel deadlines-panel"><div className="panel-heading"><div><span className="eyebrow">ON YOUR RADAR</span><h2>Deadlines</h2></div><button className="icon-button" aria-label="More deadline options"><MoreHorizontal size={19} /></button></div>{newLearner ? <div className="empty-deadlines"><div className="empty-check"><Check size={18} /></div><div><strong>You&apos;re all caught up</strong><span>New due dates will appear here.</span></div></div> : <div className="deadline-list"><div className="deadline-item urgent"><div className="deadline-icon"><ShieldAlert size={17} /></div><div className="deadline-info"><strong>Machine Guarding Basics</strong><span>Safety · 5 videos remaining</span></div><span className="deadline-time overdue-text">20 Nov</span></div><div className="deadline-item"><div className="deadline-icon due-icon"><Clock3 size={17} /></div><div className="deadline-info"><strong>Lockout/Tagout Essentials</strong><span>Safety · 1 video remaining</span></div><span className="deadline-time">In 3 days</span></div><div className="deadline-item"><div className="deadline-icon due-icon"><Clock3 size={17} /></div><div className="deadline-info"><strong>Root Cause Analysis with 5 Whys</strong><span>Quality · 5 videos remaining</span></div><span className="deadline-time">12 Dec</span></div></div>}<button className="panel-bottom-link">View all deadlines <ArrowRight size={15} /></button></section>
+  return <section className="panel deadlines-panel"><div className="panel-heading"><div><span className="eyebrow">ON YOUR RADAR</span><h2>Deadlines</h2></div><button className="icon-button" aria-label="More deadline options"><MoreHorizontal size={19} /></button></div>{newLearner ? <div className="empty-deadlines"><div className="empty-check"><Check size={18} /></div><div><strong>You&apos;re all caught up</strong><span>New due dates will appear here.</span></div></div> : <div className="deadline-list"><div className="deadline-item urgent"><div className="deadline-icon"><ShieldAlert size={17} /></div><div className="deadline-info"><strong>Machine Guarding Basics</strong><span>Safety · 5 videos remaining</span></div><span className="deadline-time overdue-text">20 Nov</span></div><div className="deadline-item"><div className="deadline-icon due-icon"><Clock3 size={17} /></div><div className="deadline-info"><strong>Lockout/Tagout Essentials</strong><span>Safety · 1 video remaining</span></div><span className="deadline-time">In 3 days</span></div><div className="deadline-item"><div className="deadline-icon due-icon"><Clock3 size={17} /></div><div className="deadline-info"><strong>Root Cause Analysis with 5 Whys</strong><span>Quality · 5 videos remaining</span></div><span className="deadline-time">12 Dec</span></div></div>}<Link className="panel-bottom-link" href="/courses">View all deadlines <ArrowRight size={15} /></Link></section>
 }
 function LiveSessions({ newLearner }: { newLearner: boolean }) {
   return <section className="panel sessions-panel"><div className="sessions-header"><div><h2>Upcoming live sessions</h2><p>Expert and doubt sessions for your courses</p></div><button className="text-link">See all <ArrowRight size={15} /></button></div>{newLearner ? <p className="sessions-empty">No live sessions yet. Sessions for your courses will show up here.</p> : <ul className="session-list">{sessions.map(session => <li className="session-row" key={session.iso} aria-label={`${session.fullDate}, ${session.srMeta}: ${session.title}`}><time className="session-date-tile" dateTime={session.iso} aria-hidden="true"><span>{session.day}</span><strong>{session.date}</strong><span>{session.month}</span></time><div className="session-copy"><strong>{session.title}</strong><time className="session-meta" dateTime={session.iso}><Clock3 size={14} aria-hidden="true" />{session.meta}</time></div>{session.expert && <span className="expert-tag">Expert session</span>}</li>)}</ul>}</section>
@@ -134,8 +124,8 @@ function LearningProgress({ state }: { state: PreviewState }) {
 function CoursesSection({ state }: { state: PreviewState }) {
   const [filter, setFilter] = useState('All courses')
   const isNew = state === 'new'
-  const filtered = useMemo(() => { if (filter === 'All courses') return isNew ? [courseData[0], courseData[1], courseData[2]] : courseData; if (filter === 'In progress') return courseData.filter(course => course.status === 'In progress' || course.status === 'Overdue'); if (filter === 'To start') return courseData.filter(course => course.status === 'Not started'); if (filter === 'Completed') return courseData.filter(course => course.status === 'Completed' || course.status === 'Assessment unlocked' || course.status === 'Retake needed'); return courseData }, [filter, isNew])
-  return <section className="courses-section"><div className="courses-heading"><div><span className="eyebrow">YOUR LEARNING</span><h2>My courses <span className="course-total">{isNew ? 3 : 7}</span></h2></div><button className="text-link courses-view">View all courses <ArrowRight size={15} /></button></div><div className="course-filters" role="tablist" aria-label="Filter courses">{['All courses', 'In progress', 'To start', 'Completed'].map(item => <button key={item} role="tab" aria-selected={filter === item} className={filter === item ? 'filter-active' : ''} onClick={() => setFilter(item)}>{item}{item === 'In progress' && <span className="filter-count">2</span>}</button>)}<button className="filter-options" aria-label="More course filters"><ListFilter size={17} /></button></div>{filtered.length ? <div className="course-grid">{filtered.map(course => <CourseCard key={course.title} course={course} />)}</div> : <div className="course-empty"><div className="empty-check"><Check size={18} /></div><strong>No courses in this view yet</strong><span>Choose another filter or explore your departments.</span></div>}</section>
+  const filtered = useMemo(() => { if (filter === 'All courses') return isNew ? [courseData[0], courseData[1], courseData[2]] : courseData; if (filter === 'In progress') return courseData.filter(course => course.status === 'In progress' || course.status === 'Assessment ready' || course.status === 'Retake needed'); if (filter === 'To start') return courseData.filter(course => course.status === 'Not started'); if (filter === 'Completed') return courseData.filter(course => course.status === 'Completed'); return courseData }, [filter, isNew])
+  return <section className="courses-section"><div className="courses-heading"><div><span className="eyebrow">YOUR LEARNING</span><h2>My courses <span className="course-total">{isNew ? 3 : courseData.length}</span></h2></div><Link href="/courses" className="text-link courses-view">View all courses <ArrowRight size={15} /></Link></div><div className="course-filters" role="tablist" aria-label="Filter courses">{['All courses', 'In progress', 'To start', 'Completed'].map(item => <button key={item} role="tab" aria-selected={filter === item} className={filter === item ? 'filter-active' : ''} onClick={() => setFilter(item)}>{item}{item === 'In progress' && <span className="filter-count">{courseData.filter(course => course.status === 'In progress' || course.status === 'Assessment ready' || course.status === 'Retake needed').length}</span>}</button>)}<button className="filter-options" aria-label="More course filters"><ListFilter size={17} /></button></div>{filtered.length ? <div className="course-grid">{filtered.map(course => <CourseCard key={course.title} course={course} />)}</div> : <div className="course-empty"><div className="empty-check"><Check size={18} /></div><strong>No courses in this view yet</strong><span>Choose another filter or explore your departments.</span></div>}</section>
 }
 export function PageFooter() { return <footer className="page-footer"><span>Learning that fits the shift.</span><span>Need a hand? <button>Contact learning support</button></span></footer> }
 
@@ -146,4 +136,3 @@ export function HomePage({ state }: { state: PreviewState }) {
 export function ProgressPage({ state }: { state: PreviewState }) {
   return <><div className="progress-breadcrumb">Learning space <ChevronRight size={14} /> Progress</div><h1>Your progress</h1><p className="progress-intro">Your full learning history, weekly goal settings and past weeks will live here.</p><LearningProgress state={state} /><Link className="back-home" href="/"><ArrowLeft size={15} />Back to Home</Link></>
 }
-export type { PreviewState }

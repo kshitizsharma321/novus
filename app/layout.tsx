@@ -4,7 +4,7 @@ import './globals.css'
 import { AppFrame } from '@/components/app-frame'
 
 export const metadata: Metadata = {
-  title: 'Home | EmpowerOne',
+  title: 'EmpowerOne | Learning space',
   description: 'Pick up where you left off, check your weekly learning progress, and see what is next at EmpowerOne.',
   generator: 'v0.app',
   icons: {
