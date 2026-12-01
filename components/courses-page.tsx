@@ -101,10 +101,10 @@ export function CoursesPage() {
     </section>
     {dialogOpen && <div className="overdue-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) setDialogOpen(false) }}>
       <section className="overdue-dialog" role="dialog" aria-modal="true" aria-labelledby="overdue-title" aria-describedby="overdue-description">
-        <button ref={closeButtonRef} className="overdue-close" type="button" aria-label="Close overdue courses" onClick={() => setDialogOpen(false)}><X size={21} /></button>
-        <div className="overdue-dialog-heading"><h2 id="overdue-title">You&apos;re falling behind!</h2><p id="overdue-description">{overdueCourses.length} courses are overdue. Click on a course to continue your learning journey.</p><div className="trophy-art" aria-hidden="true"><Image src="/trophy-celebration.png" alt="" width={220} height={180} priority /></div></div>
+        <button ref={closeButtonRef} className="overdue-close" type="button" aria-label="Close overdue courses" onClick={() => setDialogOpen(false)}><X size={22} /></button>
+        <div className="overdue-dialog-heading"><h2 id="overdue-title">You&apos;re falling behind!</h2><p id="overdue-description">{overdueCourses.length} courses are overdue. Click on a course to continue your learning journey.</p><div className="trophy-art" aria-hidden="true"><Image src="/trophy-celebration.png" alt="" width={227} height={170} priority /></div></div>
         <div className="overdue-list">{overdueCourses.map(course => <Link className="overdue-row" key={course.title} href={`/courses/${slugFor(course)}`}>
-          <span className={`overdue-mark art-${course.color}`}>{course.icon}</span><span className="overdue-course-info"><strong>{course.title}</strong><small>{overdueCopy(course)}</small></span><span className="overdue-row-bottom"><span className="overdue-date"><Clock3 size={13} />{dateLabel(course)}</span><span className="overdue-cta">{course.status === 'Not started' ? 'Start course' : 'Continue'} <ArrowRight size={15} /></span></span>
+          <span className={`overdue-mark art-${course.color}`}>{course.icon}</span><span className="overdue-course-info"><strong>{course.title}</strong><small>{overdueCopy(course)}</small></span><span className="overdue-row-bottom"><span className="overdue-date"><Clock3 size={14} />{dateLabel(course)}</span><span className="overdue-cta">{course.status === 'Not started' ? 'Start course' : 'Continue'} <ArrowRight size={16} /></span></span>
         </Link>)}</div>
       </section>
     </div>}
