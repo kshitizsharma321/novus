@@ -17,8 +17,15 @@
 | Course page | not yet | Next after Progress | not yet |
 
 ## Developer handoff
-- A Penpot file ("EmpowerOne Learner App" on design.penpot.app) shows the colours, text styles, components and screens at 1440, 1024 and 390. Use its Inspect panel for sizes, spacing and CSS.
+- **Penpot file:** "EmpowerOne Learner App" on design.penpot.app (built 1 Dec 2026). Its pages:
+  - **Cover:** status, ground rules, where things are, and what's not designed yet.
+  - **Foundations:** library colours, text styles, layout table, icons.
+  - **Components:** each component with its variants.
+  - **Home:** 1440 / 1024 / 390, plus Goal met and New learner at 1440, plus numbered behaviour notes.
+  - **My courses:** 1440 / 1024 / 390, the overdue pop-up open at each size, the exactly-1-overdue banner, plus numbered behaviour notes.
+- Select any layer and open **Inspect** for sizes, spacing and CSS.
 - When the code and Penpot differ, the spec in this folder decides.
+- `assets/trophy-popup.png` is the soft-edged trophy used in the Penpot pop-up. The app uses `public/trophy-celebration.png`.
 
 ## Screen sizes
 - **Desktop 1440:** navy sidebar 76px wide; page padding 60px; content width 1244px.
