@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import type { Metadata } from 'next'
 import { CoursesPage } from '@/components/courses-page'
 
@@ -7,5 +8,9 @@ export const metadata: Metadata = {
 }
 
 export default function Page() {
-  return <CoursesPage />
+  return (
+    <Suspense fallback={null}>
+      <CoursesPage />
+    </Suspense>
+  )
 }
