@@ -39,7 +39,7 @@ function CourseCard({ course }: { course: Course }) {
 }
 
 function overdueCopy(course: Course) {
-  return `${course.department} · ${courseProgressLine(course)}`
+  return `${course.department} • ${courseProgressLine(course)}`
 }
 
 export function CoursesPage() {

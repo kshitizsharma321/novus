@@ -43,7 +43,7 @@ Text sizes follow the type scale in [README.md](README.md#type-scale).
 - **Rows** sit in a white list (radius 16):
   - a 40px letter mark in the course colour
   - the title (Body/14 Bold)
-  - "Safety · 5 videos left" (Caption/12; same line as Home's Deadlines, from `courseProgressLine`)
+  - "Safety • 5 videos left" (Caption/12; the dot in this pop-up stays "•"; the wording is shared with Home via `courseProgressLine`)
   - a red pill with a clock, "Due 20 Nov" (Caption/12 SemiBold)
   - a blue button "Continue →" or "Start course →" (38px tall, 136px wide on every row so the date pills line up, Button/13 Bold) that opens the course
 - No footer.

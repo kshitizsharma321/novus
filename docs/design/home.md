@@ -16,13 +16,13 @@ Text sizes follow the type scale in [README.md](README.md#type-scale). Home is t
 - New learner: body text "Start with a short first video."
 - Course title uses **Highlight 22** (20 on phone), bold.
 - **All videos watched** (assessment ready): progress line "Videos complete · 100%", button "Start assessment".
-- **Assessment failed**: progress line "Assessment score · 55%" (the bar shows the score), body "Your last score was 55%. Pass mark is 70%. Review the videos, then try again.", button "Retake assessment".
+- **Assessment failed**: progress line "Assessment score · 55%" (the bar shows the score), body "Pass mark is 70%. Review the videos, then try again.", button "Retake assessment".
 
 ## This week's goal
 - Title "This week's goal", sub "45 minutes a week · starts again every Monday".
 - Ring + one message: "13 min to go" / "You've learned 32 of 45 minutes this week."
-- Footer shows **one** fact, never both:
-  - 1 or more courses completed: "✓ **1 course** completed so far" (plural "courses").
+- Footer shows **one** fact, never both. The icon and the bold number are **green** (`--green` #24724C):
+  - 1 or more courses completed: "✓ **1 course** completed so far" (plural "courses"); counts all courses completed, not only this week.
   - No course completed yet: "▶ **4 videos** watched this week".
   - New learner (nothing watched): "Every video you watch counts toward this goal."
 - "13 min to go" / "Goal reached" / "Start your week" use **Highlight 22**.
