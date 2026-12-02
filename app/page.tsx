@@ -1,6 +1,6 @@
 import { HomePage, type PreviewState } from '@/components/empower-dashboard'
 
-const states: PreviewState[] = ['usual', 'goal-met', 'assessment', 'retake', 'new']
+const states: PreviewState[] = ['usual', 'goal-met', 'assessment', 'retake', 'no-completed', 'new']
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ state?: string }> }) {
   const { state: requestedState } = await searchParams

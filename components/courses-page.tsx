@@ -5,7 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { AlertCircle, ArrowRight, BookOpen, Clock3, Search, SlidersHorizontal, X } from 'lucide-react'
 import { useSearchParams } from 'next/navigation'
-import { courseData, type Course } from '@/lib/courses'
+import { courseData, courseProgressLine, type Course } from '@/lib/courses'
 
 type StatusFilter = 'All' | 'In progress' | 'Not started' | 'Completed'
 type SortOption = 'Due date' | 'Recently watched'
@@ -39,11 +39,7 @@ function CourseCard({ course }: { course: Course }) {
 }
 
 function overdueCopy(course: Course) {
-  if (course.status === 'Assessment ready') return 'Assessment ready'
-  if (course.status === 'Retake needed') return 'Assessment retake'
-  if (course.status === 'Not started') return `${course.department} • ${course.title === 'Electrical Safety for Operators' ? '5 videos to watch' : course.minutesLeft ? `${Math.max(1, Math.ceil(course.minutesLeft / 7))} videos to watch` : 'Course not started'}`
-  const videosLeft = course.title === 'Lockout/Tagout Essentials' ? 1 : 5
-  return `${course.department} • ${videosLeft} ${videosLeft === 1 ? 'video' : 'videos'} left`
+  return `${course.department} · ${courseProgressLine(course)}`
 }
 
 export function CoursesPage() {

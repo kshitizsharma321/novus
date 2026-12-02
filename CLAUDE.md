@@ -27,6 +27,7 @@ The owner is Kshitiz, a designer, not an engineer. Explain things in plain langu
 - Prefer plain text links ("View all courses →") over boxed buttons for "view all".
 - Headings name the card; no mood lines. Celebrate in the visual plus one line, never a pop-up.
 - Text sizes: nothing below 11px. Titles must be clearly bigger than the line under them; he checks this in the inspector.
+- Use only the type scale in `docs/design/README.md#type-scale` (same names as the Penpot text styles). Set text styles only in the "TYPE SCALE" section at the end of `app/globals.css`; never add `font-size`, `line-height`, `font-weight` or `letter-spacing` to other rules. Home is the reference page.
 
 ## Stack
 Next.js 16, Tailwind 4, shadcn/ui, Open Sans, lucide-react, pnpm. Custom CSS lives in `app/globals.css`. Shared course data is in `lib/courses.ts`. Tailwind's preflight resets heading weights, so always set `font-weight` explicitly.
