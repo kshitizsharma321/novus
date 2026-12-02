@@ -26,6 +26,7 @@
 - Select any layer and open **Inspect** for sizes, spacing and CSS.
 - When the code and Penpot differ, the spec in this folder decides.
 - `assets/trophy-popup.png` is the soft-edged trophy used in the Penpot pop-up. The app uses `public/trophy-celebration.png`.
+- `tools/penpot-helpers.js` holds Claude's helper code for editing the Penpot file through the Penpot MCP connector. Run it once each session; it also lists the gotchas found so far.
 
 ## Screen sizes
 - **Desktop 1440:** navy sidebar 76px wide; page padding 60px; content width 1244px.
